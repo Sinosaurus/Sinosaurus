@@ -38,16 +38,15 @@ const END = '<!-- ACTIVITY:END -->';
 const CATALOG = {
   topokit: {
     name: 'TopoKit',
-    blurb:
-      '面向万级节点的 Vue 3 企业级拓扑引擎：零 DOM 内核、WebGL2 / Canvas2D 双渲染、微内核插件与 CRDT 协同',
+    blurb: '面向万级节点的 Vue 3 企业级拓扑引擎：零 DOM 内核，WebGL2 / Canvas2D 双渲染，微内核插件与 CRDT 协同',
     links: [
       ['Playground', 'https://sinosaurus.github.io/topokit/playground/'],
       ['文档', 'https://sinosaurus.github.io/topokit/'],
     ],
   },
   'vitepress-theme-nova': {
-    name: 'Nova VitePress Theme',
-    blurb: '可组合的 VitePress 2 主题：Mermaid / 图片预览、Vue 组件演示与在线编辑、全宽布局和导航标签',
+    name: 'Nova Theme',
+    blurb: '可组合的 VitePress 2 主题：Mermaid / 图片预览、Vue 组件演示与在线编辑，支持全宽布局和导航标签',
     links: [
       ['文档与演示', 'https://sinosaurus.github.io/vitepress-theme-nova/'],
       ['npm', 'https://www.npmjs.com/package/vitepress-theme-nova'],
@@ -55,7 +54,7 @@ const CATALOG = {
   },
   DirTap: {
     name: 'DirTap · 顺手开',
-    blurb: '原生 macOS Finder 扩展：右键用 Terminal、VS Code、iTerm2 或任意应用打开文件夹',
+    blurb: '原生 macOS Finder 扩展：右键用 Terminal、VS Code、iTerm2 等任意应用打开文件夹',
     links: [
       ['文档', 'https://sinosaurus.github.io/DirTap/'],
       ['下载', 'https://github.com/Sinosaurus/DirTap/releases/latest'],
@@ -177,8 +176,8 @@ function rowFor(repo, stats) {
   const project = meta
     ? `**[${copy.name}](${repo.html_url})**<br><sub>${meta}</sub>`
     : `**[${copy.name}](${repo.html_url})**`;
-  const short = `**${stats.c30}** commits · ${stats.d30} 活跃日`;
-  const long = `${stats.c90} commits · ${stats.d90} 活跃日`;
+  const short = `**${stats.c30}** 次提交<br><sub>活跃 ${stats.d30} 天</sub>`;
+  const long = `${stats.c90} 次提交<br><sub>活跃 ${stats.d90} 天</sub>`;
   return `| ${project} | ${copy.blurb} | ${short} | ${long} |`;
 }
 
@@ -196,7 +195,7 @@ function renderBlock(ranked, updatedOn) {
   }
   lines.push('');
   lines.push(
-    `<sub>数据统计截至 ${updatedOn}（${TZ}），按默认分支近 30 天提交数排序；并列时比较近 90 天提交数与活跃天数，仅统计公开、非 fork、未归档的仓库。由 GitHub Actions 每周一自动刷新。</sub>`,
+    `<sub>数据统计截至 ${updatedOn}（${TZ}）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每周一自动刷新。</sub>`,
   );
   lines.push(END);
   return lines.join('\n');
