@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Refreshes the "近期高频更新的仓库" table in README.md.
+ * Refreshes the activity table in both READMEs:
+ *   README.md         English (default profile page)
+ *   README.zh-CN.md   Simplified Chinese (linked from the profile page)
  *
  * - Lists the owner's public, non-fork repositories and measures default-branch
  *   commit activity over the last 30 and 90 days.
  * - Ranks by 30-day commits, then 90-day commits, then 30-day active days.
- * - Writes the result between the ACTIVITY markers in README.md.
+ * - Writes the result between the ACTIVITY markers using each file's locale.
  *
  * Local run:  GITHUB_TOKEN=$(gh auth token) node scripts/update-activity.mjs
  * CI run:     see .github/workflows/update-activity.yml
@@ -15,7 +17,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const README = path.join(ROOT, 'README.md');
+const DOCUMENTS = [
+  { file: 'README.md', locale: 'en' },
+  { file: 'README.zh-CN.md', locale: 'zh' },
+];
 const OWNER = process.env.PROFILE_OWNER || 'Sinosaurus';
 const PROFILE_REPO = process.env.PROFILE_REPO || OWNER;
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
@@ -37,41 +42,91 @@ const END = '<!-- ACTIVITY:END -->';
  */
 const CATALOG = {
   topokit: {
-    name: 'TopoKit',
-    blurb: '面向万级节点的 Vue 3 企业级拓扑引擎：零 DOM 内核，WebGL2 / Canvas2D 双渲染，微内核插件与 CRDT 协同',
+    name: { en: 'TopoKit', zh: 'TopoKit' },
+    blurb: {
+      en: 'Vue 3 enterprise topology engine for graphs with tens of thousands of nodes: zero-DOM core, WebGL2 / Canvas2D rendering, microkernel plugins and CRDT collaboration',
+      zh: '面向万级节点的 Vue 3 企业级拓扑引擎：零 DOM 内核，WebGL2 / Canvas2D 双渲染，微内核插件与 CRDT 协同',
+    },
     links: [
-      ['Playground', 'https://sinosaurus.github.io/topokit/playground/'],
-      ['文档', 'https://sinosaurus.github.io/topokit/'],
+      {
+        label: { en: 'Playground', zh: 'Playground' },
+        url: 'https://sinosaurus.github.io/topokit/playground/',
+      },
+      { label: { en: 'Docs', zh: '文档' }, url: 'https://sinosaurus.github.io/topokit/' },
     ],
   },
   'vitepress-theme-nova': {
-    name: 'Nova Theme',
-    blurb: '可组合的 VitePress 2 主题：Mermaid / 图片预览、Vue 组件演示与在线编辑，支持全宽布局和导航标签',
+    name: { en: 'Nova Theme', zh: 'Nova Theme' },
+    blurb: {
+      en: 'Composable VitePress 2 theme: Mermaid and image preview, live Vue component demos and editing, full-width layout and navigation tags',
+      zh: '可组合的 VitePress 2 主题：Mermaid / 图片预览、Vue 组件演示与在线编辑，支持全宽布局和导航标签',
+    },
     links: [
-      ['文档与演示', 'https://sinosaurus.github.io/vitepress-theme-nova/'],
-      ['npm', 'https://www.npmjs.com/package/vitepress-theme-nova'],
+      {
+        label: { en: 'Docs & demo', zh: '文档与演示' },
+        url: 'https://sinosaurus.github.io/vitepress-theme-nova/',
+      },
+      { label: { en: 'npm', zh: 'npm' }, url: 'https://www.npmjs.com/package/vitepress-theme-nova' },
     ],
   },
   DirTap: {
-    name: 'DirTap · 顺手开',
-    blurb: '原生 macOS Finder 扩展：右键用 Terminal、VS Code、iTerm2 等任意应用打开文件夹',
+    name: { en: 'DirTap', zh: 'DirTap · 顺手开' },
+    blurb: {
+      en: 'Native macOS Finder extension: open a folder with Terminal, VS Code, iTerm2 or any app you like from the right-click menu',
+      zh: '原生 macOS Finder 扩展：右键用 Terminal、VS Code、iTerm2 等任意应用打开文件夹',
+    },
     links: [
-      ['文档', 'https://sinosaurus.github.io/DirTap/'],
-      ['下载', 'https://github.com/Sinosaurus/DirTap/releases/latest'],
+      { label: { en: 'Docs', zh: '文档' }, url: 'https://sinosaurus.github.io/DirTap/' },
+      {
+        label: { en: 'Download', zh: '下载' },
+        url: 'https://github.com/Sinosaurus/DirTap/releases/latest',
+      },
     ],
   },
   hermes: {
-    name: 'Hermes',
-    blurb: 'npm 离线迁移 CLI：收集依赖闭包、恢复安装树，并批量导入内网 npm 私服',
+    name: { en: 'Hermes', zh: 'Hermes' },
+    blurb: {
+      en: "Offline npm migration CLI: collects a package's dependency closure, restores the install tree and bulk-imports it into an internal npm registry",
+      zh: 'npm 离线迁移 CLI：收集依赖闭包、恢复安装树，并批量导入内网 npm 私服',
+    },
     links: [
-      ['文档', 'https://sinosaurus.github.io/hermes/'],
-      ['npm', 'https://www.npmjs.com/package/@nova-cbb/hermes'],
+      { label: { en: 'Docs', zh: '文档' }, url: 'https://sinosaurus.github.io/hermes/' },
+      { label: { en: 'npm', zh: 'npm' }, url: 'https://www.npmjs.com/package/@nova-cbb/hermes' },
     ],
   },
   'vitepress-plugin-mermaid-image-preview': {
-    name: 'Mermaid Image Preview',
-    blurb: '为 VitePress 文档提供 Mermaid 图表渲染与图片点击预览',
+    name: { en: 'Mermaid Image Preview', zh: 'Mermaid 图片预览插件' },
+    blurb: {
+      en: 'Mermaid rendering and click-to-preview images for VitePress, part of the Nova theme',
+      zh: '为 VitePress 文档提供 Mermaid 图表渲染与图片点击预览',
+    },
     links: [],
+  },
+};
+
+/** Per-locale table chrome. `en` is the default profile page, `zh` the linked translation. */
+const LOCALES = {
+  en: {
+    comment: '<!-- This section is generated by scripts/update-activity.mjs. Do not edit it by hand. -->',
+    empty: '_No public repository has commits in the last 30 days._',
+    header: '| Project | About | Last&nbsp;30&nbsp;days | Last&nbsp;90&nbsp;days |',
+    commits: (n, bold) => `${bold ? `**${n}**` : n}&nbsp;${noBreak('commits')}`,
+    activeDays: (n) => `${n}&nbsp;${noBreak('active days')}`,
+    fallbackBlurb: 'No description yet',
+    homeLabel: 'Homepage',
+    footnote: (date) =>
+      `<sub>Stats as of ${date} (${TZ}). Sorted by commits on the default branch over the last ${SHORT_DAYS} days; ties are broken by commits over the last ${LONG_DAYS} days, then by active days. An active day is a day with at least one commit. Only public, non-fork, non-archived repositories are counted. Refreshed every Monday by GitHub Actions.</sub>`,
+  },
+  zh: {
+    comment: '<!-- 此区块由 scripts/update-activity.mjs 自动生成，请勿手动编辑。 -->',
+    empty: '_最近 30 天没有公开仓库的提交记录。_',
+    header: '| 项目 | 简介 | 近&nbsp;30&nbsp;天 | 近&nbsp;90&nbsp;天 |',
+    commits: (n, bold) => `${bold ? `**${n}**` : n}&nbsp;${noBreak('次提交')}`,
+    activeDays: (n) => `${noBreak('活跃')}&nbsp;${n}&nbsp;天`,
+    fallbackBlurb: '（暂无简介）',
+    homeLabel: '主页',
+    footnote: (date) =>
+      `<sub>数据统计截至 ${date}（${TZ}）；按默认分支近 ${SHORT_DAYS} 天提交数排序，并列时比较近 ${LONG_DAYS} 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每周一自动刷新。</sub>`,
   },
 };
 
@@ -175,39 +230,41 @@ function linksFor(links) {
   return links.map(([label, url]) => `[${noBreak(label)}](${url})`).join('&nbsp;·&nbsp;');
 }
 
-function rowFor(repo, stats) {
-  const copy = CATALOG[repo.name] ?? {
-    name: repo.name,
-    blurb: repo.description || '（暂无简介）',
-    links: repo.homepage ? [['主页', repo.homepage]] : [],
-  };
+function rowFor(repo, stats, locale) {
+  const t = LOCALES[locale];
+  const entry = CATALOG[repo.name];
+  const copy = entry
+    ? {
+        name: entry.name[locale] ?? entry.name.en,
+        blurb: entry.blurb[locale] ?? entry.blurb.en,
+        links: entry.links.map(({ label, url }) => [label[locale] ?? label.en, url]),
+      }
+    : {
+        name: repo.name,
+        blurb: repo.description || t.fallbackBlurb,
+        links: repo.homepage ? [[t.homeLabel, repo.homepage]] : [],
+      };
   const meta = [repo.language && noBreak(repo.language), linksFor(copy.links)].filter(Boolean).join('<br>');
   const project = meta
     ? `**[${noBreak(copy.name)}](${repo.html_url})**<br><sub>${meta}</sub>`
     : `**[${noBreak(copy.name)}](${repo.html_url})**`;
-  const count = (n, bold) => `${bold ? `**${n}**` : n}&nbsp;${noBreak('次提交')}`;
-  const days = (n) => `${noBreak('活跃')}&nbsp;${n}&nbsp;天`;
-  const short = `${count(stats.c30, true)}<br><sub>${days(stats.d30)}</sub>`;
-  const long = `${count(stats.c90, false)}<br><sub>${days(stats.d90)}</sub>`;
+  const short = `${t.commits(stats.c30, true)}<br><sub>${t.activeDays(stats.d30)}</sub>`;
+  const long = `${t.commits(stats.c90, false)}<br><sub>${t.activeDays(stats.d90)}</sub>`;
   return `| ${project} | ${copy.blurb} | ${short} | ${long} |`;
 }
 
-function renderBlock(ranked, updatedOn) {
-  const lines = [
-    START,
-    '<!-- 此区块由 scripts/update-activity.mjs 自动生成，请勿手动编辑。 -->',
-  ];
+function renderBlock(ranked, updatedOn, locale) {
+  const t = LOCALES[locale];
+  const lines = [START, t.comment];
   if (ranked.length === 0) {
-    lines.push('_最近 30 天没有公开仓库的提交记录。_');
+    lines.push(t.empty);
   } else {
-    lines.push('| 项目 | 简介 | 近&nbsp;30&nbsp;天 | 近&nbsp;90&nbsp;天 |');
+    lines.push(t.header);
     lines.push('|:--|:--|--:|--:|');
-    for (const { repo, stats } of ranked) lines.push(rowFor(repo, stats));
+    for (const { repo, stats } of ranked) lines.push(rowFor(repo, stats, locale));
   }
   lines.push('');
-  lines.push(
-    `<sub>数据统计截至 ${updatedOn}（${TZ}）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每周一自动刷新。</sub>`,
-  );
+  lines.push(t.footnote(updatedOn));
   lines.push(END);
   return lines.join('\n');
 }
@@ -237,20 +294,23 @@ async function main() {
   );
   const ranked = measured.slice(0, TOP_N);
 
-  const readme = await readFile(README, 'utf8');
-  const start = readme.indexOf(START);
-  const end = readme.indexOf(END);
-  if (start === -1 || end === -1 || end < start) {
-    throw new Error(`README.md must contain ${START} ... ${END} markers.`);
-  }
+  for (const { file, locale } of DOCUMENTS) {
+    const target = path.join(ROOT, file);
+    const readme = await readFile(target, 'utf8');
+    const start = readme.indexOf(START);
+    const end = readme.indexOf(END);
+    if (start === -1 || end === -1 || end < start) {
+      throw new Error(`${file} must contain ${START} ... ${END} markers.`);
+    }
 
-  const block = renderBlock(ranked, updatedOn);
-  const next = readme.slice(0, start) + block + readme.slice(end + END.length);
-  if (next !== readme) {
-    await writeFile(README, next);
-    console.log('README.md updated.');
-  } else {
-    console.log('README.md already up to date.');
+    const block = renderBlock(ranked, updatedOn, locale);
+    const next = readme.slice(0, start) + block + readme.slice(end + END.length);
+    if (next !== readme) {
+      await writeFile(target, next);
+      console.log(`${file} updated.`);
+    } else {
+      console.log(`${file} already up to date.`);
+    }
   }
 
   console.log(`\nPeriod: ${since30.toISOString()} → ${now.toISOString()} (30d), ${since90.toISOString()} → now (90d)`);

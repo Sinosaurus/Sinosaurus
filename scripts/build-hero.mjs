@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Builds the two hero banners used at the top of README.md:
- *   assets/hero-dark.svg   (GitHub dark theme)
- *   assets/hero-light.svg  (GitHub light theme)
+ * Builds the hero banners used at the top of the two READMEs:
+ *   assets/hero-dark.svg     English, GitHub dark theme
+ *   assets/hero-light.svg    English, GitHub light theme
+ *   assets/hero-zh-dark.svg  Chinese, GitHub dark theme
+ *   assets/hero-zh-light.svg Chinese, GitHub light theme
  *
  * The SVGs are plain static files so GitHub's image proxy can cache them.
  * Run: node scripts/build-hero.mjs
@@ -21,6 +23,18 @@ const FONT =
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 
 const HUB = { x: 1004, y: 146 };
+
+/** Localised copy. `en` is the default shown on the profile; `zh` powers the linked Chinese page. */
+const COPY = {
+  en: {
+    tagline: 'Turning complex things into handy tools.',
+    aria: 'SinosaurusLee, TypeScript, Vue, VitePress and Swift. Turning complex things into handy tools.',
+  },
+  zh: {
+    tagline: '把复杂的东西，做成顺手的工具。',
+    aria: 'SinosaurusLee — TypeScript · Vue · VitePress · Swift。把复杂的东西，做成顺手的工具。',
+  },
+};
 
 /** Project capsules on the right-hand topology illustration. */
 const PILLS = [
@@ -93,10 +107,11 @@ const THEMES = {
   },
 };
 
-function buildSvg(t, mode) {
+function buildSvg(t, locale) {
+  const copy = COPY[locale];
   const lines = [];
   lines.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="SinosaurusLee hero banner">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${copy.aria}">`,
   );
   lines.push(`  <defs>`);
   lines.push(
@@ -183,7 +198,7 @@ function buildSvg(t, mode) {
     `    <text x="64" y="226" font-family="${FONT}" font-size="22" font-weight="500" letter-spacing="0.4" fill="${t.subtitle}">TypeScript · Vue · VitePress · Swift</text>`,
   );
   lines.push(
-    `    <text x="64" y="260" font-family="${FONT}" font-size="19" fill="${t.tagline}">把复杂的东西，做成顺手的工具。</text>`,
+    `    <text x="64" y="260" font-family="${FONT}" font-size="19" fill="${t.tagline}">${copy.tagline}</text>`,
   );
 
   lines.push(`  </g>`);
@@ -193,8 +208,11 @@ function buildSvg(t, mode) {
 }
 
 await mkdir(OUT, { recursive: true });
-for (const [mode, theme] of Object.entries(THEMES)) {
-  const file = path.join(OUT, `hero-${mode}.svg`);
-  await writeFile(file, buildSvg(theme, mode));
-  console.log(`wrote ${path.relative(ROOT, file)}`);
+for (const locale of Object.keys(COPY)) {
+  for (const [mode, theme] of Object.entries(THEMES)) {
+    // English keeps the original hero-<mode>.svg names used by README.md.
+    const file = path.join(OUT, locale === 'en' ? `hero-${mode}.svg` : `hero-${locale}-${mode}.svg`);
+    await writeFile(file, buildSvg(theme, locale));
+    console.log(`wrote ${path.relative(ROOT, file)}`);
+  }
 }
