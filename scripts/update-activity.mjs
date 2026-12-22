@@ -172,12 +172,12 @@ function rowFor(repo, stats) {
     blurb: repo.description || '（暂无简介）',
     links: repo.homepage ? [['主页', repo.homepage]] : [],
   };
-  const meta = [repo.language, linksFor(copy.links)].filter(Boolean).join(' · ');
+  const meta = [repo.language, linksFor(copy.links)].filter(Boolean).join('<br>');
   const project = meta
     ? `**[${copy.name}](${repo.html_url})**<br><sub>${meta}</sub>`
     : `**[${copy.name}](${repo.html_url})**`;
-  const short = `**${stats.c30}** 次提交<br><sub>活跃 ${stats.d30} 天</sub>`;
-  const long = `${stats.c90} 次提交<br><sub>活跃 ${stats.d90} 天</sub>`;
+  const short = `**${stats.c30}**&nbsp;次提交<br><sub>活跃&nbsp;${stats.d30}&nbsp;天</sub>`;
+  const long = `${stats.c90}&nbsp;次提交<br><sub>活跃&nbsp;${stats.d90}&nbsp;天</sub>`;
   return `| ${project} | ${copy.blurb} | ${short} | ${long} |`;
 }
 
@@ -189,7 +189,7 @@ function renderBlock(ranked, updatedOn) {
   if (ranked.length === 0) {
     lines.push('_最近 30 天没有公开仓库的提交记录。_');
   } else {
-    lines.push('| 项目 | 简介 | 近 30 天 | 近 90 天 |');
+    lines.push('| 项目 | 简介 | 近&nbsp;30&nbsp;天 | 近&nbsp;90&nbsp;天 |');
     lines.push('|:--|:--|--:|--:|');
     for (const { repo, stats } of ranked) lines.push(rowFor(repo, stats));
   }
