@@ -162,8 +162,17 @@ function measure(commits, since30, since90) {
   return { c30, c90, d30: days30.size, d90: days90.size, last };
 }
 
+/**
+ * Marks a short label as unbreakable so table cells never wrap in the middle
+ * of a metric or link label. Word joiners are written as HTML entities to keep
+ * the generated Markdown source readable.
+ */
+function noBreak(text) {
+  return [...text].map((ch) => (ch === ' ' ? '&nbsp;' : ch)).join('&#8288;');
+}
+
 function linksFor(links) {
-  return links.map(([label, url]) => `[${label}](${url})`).join(' · ');
+  return links.map(([label, url]) => `[${noBreak(label)}](${url})`).join('&nbsp;·&nbsp;');
 }
 
 function rowFor(repo, stats) {
@@ -172,12 +181,14 @@ function rowFor(repo, stats) {
     blurb: repo.description || '（暂无简介）',
     links: repo.homepage ? [['主页', repo.homepage]] : [],
   };
-  const meta = [repo.language, linksFor(copy.links)].filter(Boolean).join('<br>');
+  const meta = [repo.language && noBreak(repo.language), linksFor(copy.links)].filter(Boolean).join('<br>');
   const project = meta
-    ? `**[${copy.name}](${repo.html_url})**<br><sub>${meta}</sub>`
-    : `**[${copy.name}](${repo.html_url})**`;
-  const short = `**${stats.c30}**&nbsp;次提交<br><sub>活跃&nbsp;${stats.d30}&nbsp;天</sub>`;
-  const long = `${stats.c90}&nbsp;次提交<br><sub>活跃&nbsp;${stats.d90}&nbsp;天</sub>`;
+    ? `**[${noBreak(copy.name)}](${repo.html_url})**<br><sub>${meta}</sub>`
+    : `**[${noBreak(copy.name)}](${repo.html_url})**`;
+  const count = (n, bold) => `${bold ? `**${n}**` : n}&nbsp;${noBreak('次提交')}`;
+  const days = (n) => `${noBreak('活跃')}&nbsp;${n}&nbsp;天`;
+  const short = `${count(stats.c30, true)}<br><sub>${days(stats.d30)}</sub>`;
+  const long = `${count(stats.c90, false)}<br><sub>${days(stats.d90)}</sub>`;
   return `| ${project} | ${copy.blurb} | ${short} | ${long} |`;
 }
 
