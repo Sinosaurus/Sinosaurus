@@ -115,7 +115,7 @@ const LOCALES = {
     fallbackBlurb: 'No description yet',
     homeLabel: 'Homepage',
     footnote: (date) =>
-      `<sub>Stats as of ${date} (${TZ}). Sorted by commits on the default branch over the last ${SHORT_DAYS} days; ties are broken by commits over the last ${LONG_DAYS} days, then by active days. An active day is a day with at least one commit. Only public, non-fork, non-archived repositories are counted. Refreshed every Monday by GitHub Actions.</sub>`,
+      `<sub>Stats as of ${date} (${TZ}). Sorted by commits on the default branch over the last ${SHORT_DAYS} days; ties are broken by commits over the last ${LONG_DAYS} days, then by active days. An active day is a day with at least one commit. Only public, non-fork, non-archived repositories are counted. Refreshed every day at 06:00 UTC+8 by GitHub Actions.</sub>`,
   },
   zh: {
     comment: '<!-- 此区块由 scripts/update-activity.mjs 自动生成，请勿手动编辑。 -->',
@@ -126,7 +126,7 @@ const LOCALES = {
     fallbackBlurb: '（暂无简介）',
     homeLabel: '主页',
     footnote: (date) =>
-      `<sub>数据统计截至 ${date}（${TZ}）；按默认分支近 ${SHORT_DAYS} 天提交数排序，并列时比较近 ${LONG_DAYS} 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每周一自动刷新。</sub>`,
+      `<sub>数据统计截至 ${date}（${TZ}）；按默认分支近 ${SHORT_DAYS} 天提交数排序，并列时比较近 ${LONG_DAYS} 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天北京时间 06:00 自动刷新。</sub>`,
   },
 };
 

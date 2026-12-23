@@ -2,8 +2,8 @@ name: Update activity table
 
 on:
   schedule:
-    # Every Monday 06:00 Asia/Shanghai (Sunday 22:00 UTC)
-    - cron: '0 22 * * 0'
+    # Every day 06:00 Asia/Shanghai (22:00 UTC)
+    - cron: '0 22 * * *'
   workflow_dispatch:
 
 permissions:
