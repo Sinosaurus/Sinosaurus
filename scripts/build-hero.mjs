@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
  * Builds the hero banners used at the top of the two READMEs:
- *   assets/hero-en-dark.svg   English, GitHub dark theme
- *   assets/hero-en-light.svg  English, GitHub light theme
- *   assets/hero-zh-dark.svg   Chinese, GitHub dark theme
- *   assets/hero-zh-light.svg  Chinese, GitHub light theme
+ *   assets/hero-en-dark-v2.svg   English, GitHub dark theme
+ *   assets/hero-en-light-v2.svg  English, GitHub light theme
+ *   assets/hero-zh-dark-v2.svg   Chinese, GitHub dark theme
+ *   assets/hero-zh-light-v2.svg  Chinese, GitHub light theme
  *
  * The SVGs are plain static files so GitHub's image proxy can cache them.
+ * Bump the `-v2` suffix whenever the artwork changes: GitHub's image cache is
+ * keyed by URL and can keep serving older content for a while.
  * Run: node scripts/build-hero.mjs
  */
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -210,7 +212,7 @@ function buildSvg(t, locale) {
 await mkdir(OUT, { recursive: true });
 for (const locale of Object.keys(COPY)) {
   for (const [mode, theme] of Object.entries(THEMES)) {
-    const file = path.join(OUT, `hero-${locale}-${mode}.svg`);
+    const file = path.join(OUT, `hero-${locale}-${mode}-v2.svg`);
     await writeFile(file, buildSvg(theme, locale));
     console.log(`wrote ${path.relative(ROOT, file)}`);
   }

@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light.svg?v=2" />
-  <img src="assets/hero-en-light.svg?v=2" alt="SinosaurusLee — TypeScript · Vue · VitePress · Swift. Turning complex things into handy tools." width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark-v2.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-en-light-v2.svg" />
+  <img src="assets/hero-en-light-v2.svg" alt="SinosaurusLee — TypeScript · Vue · VitePress · Swift. Turning complex things into handy tools." width="100%" />
 </picture>
 
 <p align="right"><sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></sub></p>

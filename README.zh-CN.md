@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light.svg?v=2" />
-  <img src="assets/hero-zh-light.svg?v=2" alt="SinosaurusLee — TypeScript · Vue · VitePress · Swift。把复杂的东西，做成顺手的工具。" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-dark-v2.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-zh-light-v2.svg" />
+  <img src="assets/hero-zh-light-v2.svg" alt="SinosaurusLee — TypeScript · Vue · VitePress · Swift。把复杂的东西，做成顺手的工具。" width="100%" />
 </picture>
 
 <p align="right"><sub><a href="README.md">English</a> · <strong>简体中文</strong></sub></p>
