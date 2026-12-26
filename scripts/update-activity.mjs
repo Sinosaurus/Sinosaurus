@@ -41,18 +41,18 @@ const END = '<!-- ACTIVITY:END -->';
  * gets a row, using its GitHub description and homepage.
  */
 const CATALOG = {
-  topokit: {
-    name: { en: 'TopoKit', zh: 'TopoKit' },
+  kaiyangjs: {
+    name: { en: 'Kaiyang', zh: 'Kaiyang' },
     blurb: {
-      en: 'Vue 3 enterprise topology engine for graphs with tens of thousands of nodes: zero-DOM core, WebGL2 / Canvas2D rendering, microkernel plugins and CRDT collaboration',
-      zh: '面向万级节点的 Vue 3 企业级拓扑引擎：零 DOM 内核，WebGL2 / Canvas2D 双渲染，微内核插件与 CRDT 协同',
+      en: 'Framework-agnostic WebGL2 / Canvas2D topology engine for 10,000+ nodes, with an official Vue 3 adapter: zero-DOM kernel, 4-level semantic LOD, Macro Constellation clustering and Yjs CRDT collaboration',
+      zh: '面向万级节点的框架无关 WebGL2 / Canvas2D 拓扑引擎（提供官方 Vue 3 适配）：零 DOM 内核、4 级语义 LOD、宏观星图聚簇与 Yjs CRDT 协同',
     },
     links: [
       {
         label: { en: 'Playground', zh: 'Playground' },
-        url: 'https://sinosaurus.github.io/topokit/playground/',
+        url: 'https://sinosaurus.github.io/kaiyangjs/playground/',
       },
-      { label: { en: 'Docs', zh: '文档' }, url: 'https://sinosaurus.github.io/topokit/' },
+      { label: { en: 'Docs', zh: '文档' }, url: 'https://sinosaurus.github.io/kaiyangjs/' },
     ],
   },
   'vitepress-theme-nova': {
@@ -115,7 +115,7 @@ const LOCALES = {
     fallbackBlurb: 'No description yet',
     homeLabel: 'Homepage',
     footnote: (date) =>
-      `<sub>Stats as of ${date} (${TZ}). Sorted by commits on the default branch over the last ${SHORT_DAYS} days; ties are broken by commits over the last ${LONG_DAYS} days, then by active days. An active day is a day with at least one commit. Only public, non-fork, non-archived repositories are counted. Refreshed every day at 06:00 UTC+8 by GitHub Actions.</sub>`,
+      `<sub>Stats as of ${date} (${TZ}). Sorted by commits on the default branch over the last ${SHORT_DAYS} days; ties are broken by commits over the last ${LONG_DAYS} days, then by active days. An active day is a day with at least one commit. Only public, non-fork, non-archived repositories are counted. Refreshed several times a day by GitHub Actions; scheduled runs may be delayed by GitHub.</sub>`,
   },
   zh: {
     comment: '<!-- 此区块由 scripts/update-activity.mjs 自动生成，请勿手动编辑。 -->',
@@ -126,7 +126,7 @@ const LOCALES = {
     fallbackBlurb: '（暂无简介）',
     homeLabel: '主页',
     footnote: (date) =>
-      `<sub>数据统计截至 ${date}（${TZ}）；按默认分支近 ${SHORT_DAYS} 天提交数排序，并列时比较近 ${LONG_DAYS} 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天北京时间 06:00 自动刷新。</sub>`,
+      `<sub>数据统计截至 ${date}（${TZ}）；按默认分支近 ${SHORT_DAYS} 天提交数排序，并列时比较近 ${LONG_DAYS} 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天多次自动刷新；GitHub 的定时任务可能延迟。</sub>`,
   },
 };
 

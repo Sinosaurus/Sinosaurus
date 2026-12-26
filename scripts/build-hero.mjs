@@ -38,7 +38,7 @@ const COPY = {
 
 /** Project capsules on the right-hand topology illustration. */
 const PILLS = [
-  { key: 'topokit', label: 'TopoKit', x: 808, y: 38, w: 148, h: 46 },
+  { key: 'kaiyang', label: 'Kaiyang', x: 808, y: 38, w: 148, h: 46 },
   { key: 'nova', label: 'Nova Theme', x: 1062, y: 30, w: 154, h: 46 },
   { key: 'dirtap', label: 'DirTap', x: 792, y: 204, w: 126, h: 46 },
   { key: 'hermes', label: 'Hermes', x: 1082, y: 206, w: 128, h: 46 },
@@ -46,7 +46,7 @@ const PILLS = [
 
 /** Cubic link from the hub to each capsule, ending at the capsule centre. */
 const LINKS = {
-  topokit: 'M 1004 146 C 962 118 936 84 882 61',
+  kaiyang: 'M 1004 146 C 962 118 936 84 882 61',
   nova: 'M 1004 146 C 1052 118 1088 84 1139 53',
   dirtap: 'M 1004 146 C 954 180 918 212 855 227',
   hermes: 'M 1004 146 C 1054 184 1092 214 1146 229',
@@ -73,7 +73,7 @@ const THEMES = {
     ring: '#38BDF8',
     satellite: ['#22D3EE', '#A78BFA', '#34D399'],
     pills: {
-      topokit: { fill: '#0B2B3B', stroke: '#22D3EE', text: '#A5F3FC', dot: '#22D3EE' },
+      kaiyang: { fill: '#0B2B3B', stroke: '#22D3EE', text: '#A5F3FC', dot: '#22D3EE' },
       nova: { fill: '#231A44', stroke: '#A78BFA', text: '#DDD6FE', dot: '#A78BFA' },
       dirtap: { fill: '#0B2F29', stroke: '#34D399', text: '#A7F3D0', dot: '#34D399' },
       hermes: { fill: '#33270D', stroke: '#FBBF24', text: '#FDE68A', dot: '#FBBF24' },
@@ -99,7 +99,7 @@ const THEMES = {
     ring: '#0284C7',
     satellite: ['#06B6D4', '#7C3AED', '#059669'],
     pills: {
-      topokit: { fill: '#ECFEFF', stroke: '#67E8F9', text: '#0E7490', dot: '#06B6D4' },
+      kaiyang: { fill: '#ECFEFF', stroke: '#67E8F9', text: '#0E7490', dot: '#06B6D4' },
       nova: { fill: '#F5F3FF', stroke: '#C4B5FD', text: '#5B21B6', dot: '#7C3AED' },
       dirtap: { fill: '#ECFDF5', stroke: '#6EE7B7', text: '#065F46', dot: '#059669' },
       hermes: { fill: '#FFFBEB', stroke: '#FCD34D', text: '#92400E', dot: '#D97706' },

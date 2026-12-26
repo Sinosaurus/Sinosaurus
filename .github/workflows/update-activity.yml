@@ -2,12 +2,18 @@ name: Update activity table
 
 on:
   schedule:
-    # Every day 06:00 Asia/Shanghai (22:00 UTC)
-    - cron: '0 22 * * *'
+    # Six attempts a day so one delayed or dropped run does not leave the table
+    # stale for long. GitHub's scheduler is best-effort and often slow at the
+    # top of the hour; off-peak minutes reduce (but cannot remove) delays.
+    - cron: '23 */4 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-activity
+  cancel-in-progress: false
 
 jobs:
   update:
