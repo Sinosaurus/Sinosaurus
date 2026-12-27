@@ -27,7 +27,7 @@
 | **[a&#8288;g&#8288;e&#8288;n&#8288;t&#8288;-&#8288;r&#8288;u&#8288;n&#8288;t&#8288;i&#8288;m&#8288;e](https://github.com/Sinosaurus/agent-runtime)**<br><sub>T&#8288;y&#8288;p&#8288;e&#8288;S&#8288;c&#8288;r&#8288;i&#8288;p&#8288;t</sub> | Enterprise offline K8s Agent Runtime (TypeScript + Claude Agent SDK + AG-UI + Bifrost LLM/MCP Gateway + Langfuse) | **8**&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;2&nbsp;天</sub> | 8&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;2&nbsp;天</sub> |
 | **[n&#8288;o&#8288;v&#8288;a&#8288;-&#8288;b&#8288;u&#8288;s&#8288;i&#8288;n&#8288;e&#8288;s&#8288;s&#8288;-&#8288;s&#8288;e&#8288;r&#8288;v&#8288;i&#8288;c&#8288;e](https://github.com/Sinosaurus/nova-business-service)**<br><sub>T&#8288;y&#8288;p&#8288;e&#8288;S&#8288;c&#8288;r&#8288;i&#8288;p&#8288;t</sub> | NestJS enterprise business service with document intelligence agent & MCP server | **5**&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;4&nbsp;天</sub> | 5&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;4&nbsp;天</sub> |
 
-<sub>数据统计截至 2026-12-27（Asia/Shanghai）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天多次自动刷新；GitHub 的定时任务可能延迟。</sub>
+<sub>数据统计截至 2026-12-28（Asia/Shanghai）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天多次自动刷新；GitHub 的定时任务可能延迟。</sub>
 <!-- ACTIVITY:END -->
 
 ## 技术栈
