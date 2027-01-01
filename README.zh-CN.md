@@ -27,7 +27,7 @@
 | **[D&#8288;i&#8288;r&#8288;T&#8288;a&#8288;p&#8288;&nbsp;&#8288;·&#8288;&nbsp;&#8288;顺&#8288;手&#8288;开](https://github.com/Sinosaurus/DirTap)**<br><sub>S&#8288;w&#8288;i&#8288;f&#8288;t<br>[文&#8288;档](https://sinosaurus.github.io/DirTap/)&nbsp;·&nbsp;[下&#8288;载](https://github.com/Sinosaurus/DirTap/releases/latest)</sub> | 原生 macOS Finder 扩展：右键用 Terminal、VS Code、iTerm2 等任意应用打开文件夹 | **3**&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;1&nbsp;天</sub> | 5&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;3&nbsp;天</sub> |
 | **[s&#8288;k&#8288;i&#8288;l&#8288;l&#8288;s](https://github.com/Sinosaurus/skills)**<br><sub>J&#8288;a&#8288;v&#8288;a&#8288;S&#8288;c&#8288;r&#8288;i&#8288;p&#8288;t</sub> | Reusable DeepSeek Harness skills | **3**&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;3&nbsp;天</sub> | 3&nbsp;次&#8288;提&#8288;交<br><sub>活&#8288;跃&nbsp;3&nbsp;天</sub> |
 
-<sub>数据统计截至 2027-01-01（Asia/Shanghai）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天多次自动刷新；GitHub 的定时任务可能延迟。</sub>
+<sub>数据统计截至 2027-01-02（Asia/Shanghai）；按默认分支近 30 天提交数排序，并列时比较近 90 天提交数与活跃天数。活跃天数指当天至少有一次提交。仅统计公开、非 fork、未归档的仓库，由 GitHub Actions 每天多次自动刷新；GitHub 的定时任务可能延迟。</sub>
 <!-- ACTIVITY:END -->
 
 ## 技术栈
